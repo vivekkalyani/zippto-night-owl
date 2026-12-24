@@ -1,6 +1,6 @@
 
 """
-ZIP PTO | NIGHT OWL
+ZIPPTO | NIGHT OWL
 Executive Decision Intelligence Platform
 India AI Open 2026
 """
@@ -251,7 +251,7 @@ def aggregate(frame, dimensions):
 # 4. SIDEBAR NAVIGATION
 # ==================================================
 
-st.sidebar.title("🌙 ZIP PTO")
+st.sidebar.title("🌙 ZIPPTO")
 st.sidebar.caption(
     "NIGHT OWL | INTELLIGENCE PLATFORM"
 )
@@ -408,7 +408,8 @@ if page == "Executive Overview":
     c1, c2, c3 = st.columns(3)
 
     c1.metric("Delivered orders", f"{orders:,}")
-    c2.metric("Net GMV", money(net_gmv))
+    c2.metric("Gross GMV", money(gross_gmv))
+    c2.caption(f"Net GMV: {money(net_gmv)}")
     c3.metric("Average order value", money(aov))
 
     c4, c5, c6 = st.columns(3)
@@ -1118,6 +1119,17 @@ elif page == "Demand Forecast":
 
     st.title("Demand Forecast")
 
+    st.caption(
+        "Forecast period: 23 November - 20 December 2026 | "
+        "Historical cutoff: 22 November 2026"
+    )
+
+    st.info(
+        "This is a four-week forecast generated from the "
+        "competition dataset cutoff, not a live forecast "
+        "from today's date."
+    )
+
     st.info(
         "Portfolio-level forecast for all four cities. "
         "Sidebar filters do not apply."
@@ -1529,7 +1541,7 @@ elif page == "Ask Zippto":
 st.divider()
 
 st.caption(
-    "ZIP PTO NIGHT OWL | India AI Open 2026 | "
+    "ZIPPTO NIGHT OWL | India AI Open 2026 | "
     "Developed by Vivek Kalyani | "
     "Python · DuckDB · SQL · Streamlit · ML"
 )
