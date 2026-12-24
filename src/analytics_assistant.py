@@ -190,6 +190,9 @@ def load_report(filename):
 
 def money(value):
 
+    if value < 0:
+        return f"-₹{abs(value):,.2f}"
+
     return f"₹{value:,.2f}"
 
 

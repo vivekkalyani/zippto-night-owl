@@ -190,7 +190,7 @@ def chart(fig):
 
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         config={
             "displaylogo": False,
             "scrollZoom": False
@@ -505,7 +505,7 @@ if page == "Executive Overview":
 
     st.dataframe(
         city.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -691,7 +691,7 @@ elif page == "Profitability Intelligence":
 
     st.dataframe(
         stores.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -883,7 +883,7 @@ elif page == "Experiment Lab":
 
         st.dataframe(
             balance,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -891,7 +891,7 @@ elif page == "Experiment Lab":
 
         st.dataframe(
             summary,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -899,7 +899,7 @@ elif page == "Experiment Lab":
 
         st.dataframe(
             tests,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "p_value":
@@ -917,7 +917,7 @@ elif page == "Experiment Lab":
 
         st.dataframe(
             bootstrap,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -925,7 +925,7 @@ elif page == "Experiment Lab":
 
     st.dataframe(
         report("daytime_spillover.csv"),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1251,7 +1251,7 @@ elif page == "Demand Forecast":
 
     st.dataframe(
         comparison.round(3),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -1422,7 +1422,7 @@ elif page == "Ask Zippto":
             if st.button(
                 suggestion,
                 key=f"suggestion_{i}",
-                use_container_width=True
+                width="stretch"
             ):
 
                 selected_question = suggestion
@@ -1446,7 +1446,7 @@ elif page == "Ask Zippto":
                 st.dataframe(
                     message["table"],
                     hide_index=True,
-                    use_container_width=True
+                    width="stretch"
                 )
 
     prompt = st.chat_input(
@@ -1487,7 +1487,7 @@ elif page == "Ask Zippto":
                 st.dataframe(
                     result["table"],
                     hide_index=True,
-                    use_container_width=True
+                    width="stretch"
                 )
 
             if result.get("intent") != "unknown":
