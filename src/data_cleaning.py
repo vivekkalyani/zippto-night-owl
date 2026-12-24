@@ -452,7 +452,7 @@ delivered["since_launch"] = (
 delivered["week_start"] = (
     delivered["order_date"] -
     pd.to_timedelta(
-        delivered["order_date"].dt.dayofweek,
+        delivered["order_date"].dt.day_of_week,
         unit="D"
     )
 )
