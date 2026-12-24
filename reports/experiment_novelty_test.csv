@@ -1,0 +1,2 @@
+metric,control_mean,treatment_mean,absolute_effect,relative_lift_pct,ci_lower,ci_upper,p_value,significant_95
+late_minus_early_treatment_effect,0.003923069562721271,-0.01827187411129017,-0.02219494367401144,-565.7545276514476,-0.027894445871286404,-0.016495441476736473,2.3479218438340865e-14,True
