@@ -375,6 +375,34 @@ full-population analytical scope.
 
 ---
 
+## Dashboard Gallery
+
+### Executive Overview
+
+![Executive Overview](assets/screenshots/01_executive_overview.png)
+
+### Profitability Intelligence
+
+![Profitability Intelligence](assets/screenshots/02_profitability.png)
+
+### Experiment Lab
+
+![Experiment Lab](assets/screenshots/03_experiment_lab.png)
+
+### Customer Insights
+
+![Customer Insights](assets/screenshots/04_customer_insights.png)
+
+### Demand Forecast
+
+![Demand Forecast](assets/screenshots/05_demand_forecast.png)
+
+### Ask Zippto
+
+![Ask Zippto](assets/screenshots/06_ask_zippto.png)
+
+---
+
 ## Ask Zippto — Analytics Copilot
 
 Ask Zippto is a lightweight retrieval-based NLP assistant
