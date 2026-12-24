@@ -20,3 +20,5 @@ data/warehouse/*
 
 # Jupyter
 .ipynb_checkpoints/
+
+dashboard/data/*.parquet
