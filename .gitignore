@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sensitive information
+.env
+.streamlit/secrets.toml
+
+# Raw and generated data
+data/raw/*
+data/processed/*
+data/warehouse/*
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
