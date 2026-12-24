@@ -12,6 +12,7 @@ import numpy as np
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
+from src.analytics_assistant import ask_zippto
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dashboard" / "data"
@@ -255,13 +256,14 @@ st.sidebar.caption(
 
 page = st.sidebar.radio(
     "WORKSPACE",
-    [
-        "Executive Overview",
-        "Profitability Intelligence",
-        "Experiment Lab",
-        "Customer Insights",
-        "Demand Forecast"
-    ]
+ [
+    "Executive Overview",
+    "Profitability Intelligence",
+    "Experiment Lab",
+    "Customer Insights",
+    "Demand Forecast",
+    "Ask Zippto"
+ ]
 )
 
 st.sidebar.divider()
@@ -1364,6 +1366,159 @@ elif page == "Demand Forecast":
         "changes."
     )
 
+
+# ==================================================
+# PAGE 6 — ASK ZIPPTO
+# ==================================================
+
+elif page == "Ask Zippto":
+
+    st.title("Ask Zippto")
+
+    st.caption(
+        "Natural-language business intelligence copilot"
+    )
+
+    st.info(
+        "Answers are retrieved from validated "
+        "analytical reports using NLP question "
+        "matching. This is not a generative LLM. "
+        "Answers use the complete analytical period; "
+        "sidebar filters do not apply."
+    )
+
+    if "zippto_messages" not in st.session_state:
+
+        st.session_state.zippto_messages = []
+
+    left, right = st.columns([4, 1])
+
+    with right:
+
+        if st.button("Clear chat"):
+
+            st.session_state.zippto_messages = []
+            st.rerun()
+
+    st.subheader("Suggested questions")
+
+    suggestions = [
+        "Is night delivery profitable?",
+        "Which city has worst night profitability?",
+        "Does free delivery work?",
+        "How many orders to break even?",
+        "Forecast night demand",
+        "Should Zippto expand night delivery?"
+    ]
+
+    selected_question = None
+
+    columns = st.columns(2)
+
+    for i, suggestion in enumerate(suggestions):
+
+        with columns[i % 2]:
+
+            if st.button(
+                suggestion,
+                key=f"suggestion_{i}",
+                use_container_width=True
+            ):
+
+                selected_question = suggestion
+
+    st.divider()
+
+    for message in st.session_state.zippto_messages:
+
+        with st.chat_message(message["role"]):
+
+            st.markdown(message["content"])
+
+            if message.get("source"):
+
+                st.caption(
+                    "Source: " + message["source"]
+                )
+
+            if message.get("table") is not None:
+
+                st.dataframe(
+                    message["table"],
+                    hide_index=True,
+                    use_container_width=True
+                )
+
+    prompt = st.chat_input(
+        "Ask about Zippto's business performance..."
+    )
+
+    question = selected_question or prompt
+
+    if question:
+
+        st.session_state.zippto_messages.append({
+            "role": "user",
+            "content": question
+        })
+
+        with st.chat_message("user"):
+
+            st.markdown(question)
+
+        with st.chat_message("assistant"):
+
+            with st.spinner(
+                "Retrieving validated insights..."
+            ):
+
+                result = ask_zippto(question)
+
+            st.markdown(result["answer"])
+
+            if result.get("source"):
+
+                st.caption(
+                    "Source: " + result["source"]
+                )
+
+            if result.get("table") is not None:
+
+                st.dataframe(
+                    result["table"],
+                    hide_index=True,
+                    use_container_width=True
+                )
+
+            if result.get("intent") != "unknown":
+
+                with st.expander("Retrieval details"):
+
+                    st.write(
+                        "Matched topic:",
+                        result.get("intent")
+                    )
+
+                    st.write(
+                        "Text similarity:",
+                        round(
+                            result.get("similarity", 0),
+                            3
+                        )
+                    )
+
+                    st.caption(
+                        "Similarity measures question "
+                        "matching, not the probability "
+                        "that an answer is correct."
+                    )
+
+        st.session_state.zippto_messages.append({
+            "role": "assistant",
+            "content": result["answer"],
+            "source": result.get("source"),
+            "table": result.get("table")
+        })
 
 # ==================================================
 # FOOTER
