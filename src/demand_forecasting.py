@@ -535,7 +535,14 @@ print("\n" + "=" * 70)
 print("2. FOUR-WEEK NIGHT DEMAND FORECAST")
 print("=" * 70)
 
-print(weekly.round(2).to_string(index=False))
+print(
+    weekly.round({
+        col: 2
+        for col in weekly.select_dtypes(
+            include="number"
+        ).columns
+    }).to_string(index=False)
+)
 
 # ==================================================
 # 9. SCENARIO ANALYSIS
