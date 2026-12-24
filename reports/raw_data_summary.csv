@@ -1,0 +1,7 @@
+dataset,rows,columns,exact_duplicate_rows,missing_values
+cost_rider_by_hour.csv,24,2,0,0
+customers.csv,42000,3,0,0
+experiment_assignment.csv,42000,3,0,0
+orders.csv,340249,15,1133,299820
+riders.csv,240,2,0,0
+stores.csv,28,3,0,0
