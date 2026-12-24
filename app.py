@@ -13,6 +13,7 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 from src.analytics_assistant import ask_zippto
+from src.bootstrap import initialize_data
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dashboard" / "data"
@@ -83,6 +84,7 @@ h1, h2, h3 {
 
 @st.cache_data
 def load_data():
+    initialize_data()
 
     cube = pd.read_parquet(
         DATA / "analytics_cube.parquet"
