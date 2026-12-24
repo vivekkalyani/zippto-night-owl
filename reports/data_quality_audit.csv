@@ -1,0 +1,10 @@
+issue,affected_before,affected_after,rows_removed,resolution
+Exact duplicate rows,1133,0,1133,Removed identical raw records
+Nonstandard city values,102359,0,0,Mapped city aliases to four canonical cities
+Raw UTC timestamps,102224,0,0,Converted UTC to IST; preserved local app time
+Logical duplicate rows,2569,0,2569,Validated equivalent business fields after city and timestamp normalisation
+Test orders after deduplication,900,0,900,Excluded records flagged as test orders
+Cancelled orders,8661,0,0,Excluded from delivered-order fact table
+Standalone refund rows,10005,0,0,Linked refund amounts to original delivered orders; preserved separate refund table
+Missing delivery duration,18921,0,0,Missing values belonged to cancelled/refund rows
+Missing promo codes,280899,259991,0,Preserved optional promotion field
